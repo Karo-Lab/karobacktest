@@ -201,7 +201,7 @@ public:
   void update_queue_from_depth_change(std::int8_t token_id);
 
 private:
-  BacktestResult run_loop(feed::BacktestFeedSession &session,
+  BacktestResult run_simulation_loop(feed::BacktestFeedSession &session,
                           IStrategy &strategy, bool settle, bool up_wins);
   std::vector<Fill> check_fills(const MarketEvent &event);
 };

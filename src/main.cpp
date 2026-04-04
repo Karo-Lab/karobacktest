@@ -49,9 +49,9 @@ int main() {
     const std::string slug =
         read_env_string("KARO_BACKTEST_SLUG").value_or("btc-updown-15m");
     const std::uint64_t start_seconds =
-        read_env_u64("KARO_BACKTEST_START_SECONDS", 1711929600ULL);
+        read_env_u64("KARO_BACKTEST_START_SECONDS", 1774803600ULL);
     const std::uint64_t end_seconds =
-        read_env_u64("KARO_BACKTEST_END_SECONDS", 1712016000ULL);
+        read_env_u64("KARO_BACKTEST_END_SECONDS", 1775226358ULL);
     const std::optional<std::string> api_key =
         read_env_string("KARO_BACKTEST_API_KEY");
     const std::int8_t win_outcome =
@@ -65,7 +65,7 @@ int main() {
         .epoch_range = {.start_seconds = start_seconds,
                         .end_seconds = end_seconds},
         .api_key = api_key,
-        .interval_secs = 900U,
+        .interval_secs = 900U, //15m market
     };
 
     auto session = feed.open(request);

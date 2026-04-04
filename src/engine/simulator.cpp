@@ -578,16 +578,16 @@ void Simulator::reset(std::string& slug) {
 
 BacktestResult Simulator::run(feed::BacktestFeedSession &session,
                               IStrategy &strategy) {
-  return run_loop(session, strategy, false, false);
+  return run_simulation_loop(session, strategy, false, false);
 }
 
 BacktestResult Simulator::run_with_settlement(feed::BacktestFeedSession &session,
                                               IStrategy &strategy,
                                               bool up_wins) {
-  return run_loop(session, strategy, true, up_wins);
+  return run_simulation_loop(session, strategy, true, up_wins);
 }
 
-BacktestResult Simulator::run_loop(feed::BacktestFeedSession &session,
+BacktestResult Simulator::run_simulation_loop(feed::BacktestFeedSession &session,
                                    IStrategy &strategy, bool settle,
                                    bool up_wins) {
   const auto events = session.events();

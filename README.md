@@ -18,7 +18,7 @@ Key source areas:
 - `src/engine`: simulator, matching, accounting, latency, and queue models
 - `src/exec`: top-level executor that resets state and produces `BacktestResult`
 - `src/strategy`: strategy interface plus the built-in single-shot example
-- `src/tools`: small utilities for inspecting bucket files and type sizes
+- `tools`: small utilities for inspecting bucket files and type sizes
 - `tests`: coverage for loader/feed/simulator/execution/utilities
 
 
