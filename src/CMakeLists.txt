@@ -2,7 +2,7 @@ add_library(karo_backtest_core STATIC
     data/loader.cpp
     fx/data/loader.cpp
     fx/feed/feed.cpp
-    fx/types/types.hpp
+    fx/engine/accountant.cpp
     feed/feed.cpp
     exec/execution.cpp
     strategy/strategy.cpp
