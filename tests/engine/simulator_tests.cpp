@@ -1,6 +1,6 @@
-#include "engine/simulator.hpp"
+#include "engines/polymarket/engine/simulator.hpp"
 
-#include "feed/feed.hpp"
+#include "engines/polymarket/feed/feed.hpp"
 
 #include <cassert>
 #include <chrono>

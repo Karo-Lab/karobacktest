@@ -1,9 +1,9 @@
 #pragma once
 
-#include "feed/feed.hpp"
-#include "engine/matching.hpp"
-#include "engine/queue.hpp"
-#include "engine/simulator.hpp"
+#include "engines/polymarket/feed/feed.hpp"
+#include "engines/polymarket/engine/matching.hpp"
+#include "engines/polymarket/engine/queue.hpp"
+#include "engines/polymarket/engine/simulator.hpp"
 #include <cstdint>
 #include <memory>
 #include <optional>

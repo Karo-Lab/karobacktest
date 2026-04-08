@@ -1,19 +1,19 @@
 add_library(karo_backtest_core STATIC
-    data/loader.cpp
+    engines/polymarket/data/loader.cpp
     fx/data/loader.cpp
     fx/feed/feed.cpp
     fx/engine/accountant.cpp
     fx/engine/simulator.cpp
     fx/strategy/strategy.cpp
     fx/exec/execution.cpp
-    feed/feed.cpp
-    exec/execution.cpp
+    engines/polymarket/feed/feed.cpp
+    engines/polymarket/exec/execution.cpp
     strategy/strategy.cpp
-    engine/simulator.cpp
-    engine/matching.cpp
-    engine/accountant.cpp
-    engine/latency.cpp
-    engine/queue.cpp
+    engines/polymarket/engine/simulator.cpp
+    engines/polymarket/engine/matching.cpp
+    engines/polymarket/engine/accountant.cpp
+    engines/polymarket/engine/latency.cpp
+    engines/polymarket/engine/queue.cpp
     util/util.cpp
 )
 
