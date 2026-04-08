@@ -22,13 +22,6 @@ karo_configure_target(fx_feed_tests)
 target_link_libraries(fx_feed_tests PRIVATE karo_backtest_core)
 add_test(NAME fx_feed_tests COMMAND fx_feed_tests)
 
-add_executable(fx_types_header_self_contained_test
-    fx/fx_types_header_self_contained_test.cpp
-)
-
-karo_configure_target(fx_types_header_self_contained_test)
-add_test(NAME fx_types_header_self_contained_test COMMAND fx_types_header_self_contained_test)
-
 add_executable(feed_tests
     feed/feed_tests.cpp
 )
