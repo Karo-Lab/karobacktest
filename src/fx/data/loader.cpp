@@ -4,6 +4,7 @@
 #include <array>
 #include <charconv>
 #include <chrono>
+#include <cmath>
 #include <cstddef>
 #include <cstdlib>
 #include <fstream>
@@ -47,7 +48,7 @@ double parse_double(std::string_view value, std::string_view column) {
   std::string copied(value);
   char *end = nullptr;
   const double parsed = std::strtod(copied.c_str(), &end);
-  if (end == copied.c_str() || *end != '\0') {
+  if (end == copied.c_str() || *end != '\0' || !std::isfinite(parsed)) {
     throw std::runtime_error("invalid numeric value in column '" +
                              std::string(column) + "': " +
                              std::string(value));
@@ -84,6 +85,12 @@ std::uint64_t parse_datetime(std::string_view value) {
   const int hour_value = parse_int(core.substr(11, 2), "datetime");
   const int minute_value = parse_int(core.substr(14, 2), "datetime");
   const int second_value = parse_int(core.substr(17, 2), "datetime");
+
+  if (hour_value < 0 || hour_value > 23 || minute_value < 0 ||
+      minute_value > 59 || second_value < 0 || second_value > 59) {
+    throw std::runtime_error("invalid datetime clock values: " +
+                             std::string(value));
+  }
 
   if (core[4] != '-' || core[7] != '-' ||
       (core[10] != 'T' && core[10] != ' ') || core[13] != ':' ||

@@ -91,6 +91,40 @@ void test_rejects_invalid_numeric_value() {
   assert(rejected);
 }
 
+void test_rejects_non_finite_numeric_value() {
+  TempDir dir("fx-loader-nan");
+  const auto csv_path = dir.path / "EURUSD_M1.csv";
+  write_text_file(csv_path,
+                  "datetime,open,high,low,close,volume\n"
+                  "2026-04-08T00:00:00Z,nan,1.2008,1.1992,1.2005,1000\n");
+
+  bool rejected = false;
+  try {
+    (void)fx::load_fx_bars(csv_path);
+  } catch (const std::runtime_error &ex) {
+    rejected = message_contains(ex, "numeric");
+  }
+
+  assert(rejected);
+}
+
+void test_rejects_invalid_datetime_time_fields() {
+  TempDir dir("fx-loader-datetime");
+  const auto csv_path = dir.path / "EURUSD_M1.csv";
+  write_text_file(csv_path,
+                  "datetime,open,high,low,close,volume\n"
+                  "2026-04-08T99:99:99Z,1.2000,1.2008,1.1992,1.2005,1000\n");
+
+  bool rejected = false;
+  try {
+    (void)fx::load_fx_bars(csv_path);
+  } catch (const std::runtime_error &ex) {
+    rejected = message_contains(ex, "datetime");
+  }
+
+  assert(rejected);
+}
+
 void test_rejects_missing_file() {
   TempDir dir("fx-loader-missing");
   const auto csv_path = dir.path / "EURUSD_M1.csv";
@@ -112,6 +146,8 @@ int main() {
   test_loads_and_sorts_bars();
   test_rejects_invalid_header();
   test_rejects_invalid_numeric_value();
+  test_rejects_non_finite_numeric_value();
+  test_rejects_invalid_datetime_time_fields();
   test_rejects_missing_file();
   return 0;
 }
