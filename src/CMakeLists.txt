@@ -1,4 +1,6 @@
 add_library(karo_backtest_core STATIC
+    app/result_print.cpp
+    app/runtime.cpp
     engines/polymarket/data/loader.cpp
     engines/fx/data/loader.cpp
     engines/fx/feed/feed.cpp
