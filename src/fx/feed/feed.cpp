@@ -1,12 +1,36 @@
 #include "fx/feed/feed.hpp"
 
 #include <algorithm>
+#include <stdexcept>
 
 namespace fx {
+
+namespace {
+
+bool is_safe_path_component(std::string_view component) {
+  if (component.empty() || component == "." || component == "..") {
+    return false;
+  }
+
+  return component.find_first_of("/\\") == std::string_view::npos;
+}
+
+void validate_path_component(std::string_view component,
+                             std::string_view field_name) {
+  if (!is_safe_path_component(component)) {
+    throw std::invalid_argument("invalid FX cache " + std::string(field_name) +
+                                ": " + std::string(component));
+  }
+}
+
+} // namespace
 
 std::filesystem::path resolve_fx_csv_path(const std::filesystem::path &cache_root,
                                           std::string_view symbol,
                                           std::string_view timeframe) {
+  validate_path_component(symbol, "symbol");
+  validate_path_component(timeframe, "timeframe");
+
   return cache_root / "forex" / std::string(symbol) /
          (std::string(timeframe) + ".csv");
 }

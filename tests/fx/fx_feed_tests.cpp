@@ -105,6 +105,36 @@ void test_fx_feed_rejects_missing_local_file() {
   assert(rejected);
 }
 
+void test_fx_feed_rejects_path_traversal_inputs() {
+  TempDir dir("fx-feed-traversal");
+  const fx::FxFeed feed(dir.path);
+
+  bool rejected_symbol = false;
+  try {
+    (void)feed.open(fx::FxFeedRequest{
+        .symbol = "EUR/USD",
+        .timeframe = "M1",
+    });
+  } catch (const std::invalid_argument &ex) {
+    rejected_symbol = message_contains(ex, "invalid") ||
+                      message_contains(ex, "path");
+  }
+
+  bool rejected_timeframe = false;
+  try {
+    (void)feed.open(fx::FxFeedRequest{
+        .symbol = "EURUSD",
+        .timeframe = "..",
+    });
+  } catch (const std::invalid_argument &ex) {
+    rejected_timeframe = message_contains(ex, "invalid") ||
+                         message_contains(ex, "path");
+  }
+
+  assert(rejected_symbol);
+  assert(rejected_timeframe);
+}
+
 } // namespace
 
 int main() {
@@ -112,5 +142,6 @@ int main() {
   test_fx_feed_opens_local_predownloaded_csv();
   test_fx_feed_filters_bars_by_optional_time_range();
   test_fx_feed_rejects_missing_local_file();
+  test_fx_feed_rejects_path_traversal_inputs();
   return 0;
 }
