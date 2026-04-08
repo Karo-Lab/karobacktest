@@ -1,8 +1,8 @@
 #include "engines/polymarket/exec/execution.hpp"
 #include "engines/polymarket/feed/feed.hpp"
 #include "engines/fx/exec/execution.hpp"
-#include "fx/strategy/strategy.hpp"
-#include "strategy/strategy.hpp"
+#include "strategies/fx/strategy.hpp"
+#include "strategies/polymarket/strategy.hpp"
 
 #include <cstdlib>
 #include <filesystem>

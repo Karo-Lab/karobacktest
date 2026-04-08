@@ -4,11 +4,11 @@ add_library(karo_backtest_core STATIC
     engines/fx/feed/feed.cpp
     engines/fx/engine/accountant.cpp
     engines/fx/engine/simulator.cpp
-    fx/strategy/strategy.cpp
+    strategies/fx/strategy.cpp
     engines/fx/exec/execution.cpp
     engines/polymarket/feed/feed.cpp
     engines/polymarket/exec/execution.cpp
-    strategy/strategy.cpp
+    strategies/polymarket/strategy.cpp
     engines/polymarket/engine/simulator.cpp
     engines/polymarket/engine/matching.cpp
     engines/polymarket/engine/accountant.cpp

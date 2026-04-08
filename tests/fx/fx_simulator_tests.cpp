@@ -1,6 +1,6 @@
 #include "engines/fx/engine/simulator.hpp"
 #include "engines/fx/data/loader.hpp"
-#include "fx/strategy/strategy.hpp"
+#include "strategies/fx/strategy.hpp"
 
 #include <cassert>
 #include <cmath>

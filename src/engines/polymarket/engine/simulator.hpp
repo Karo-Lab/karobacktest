@@ -3,7 +3,7 @@
 #include "engines/polymarket/engine/accountant.hpp"
 #include "engines/polymarket/engine/latency.hpp"
 #include "engines/polymarket/engine/matching.hpp"
-#include "strategy/strategy.hpp"
+#include "strategies/polymarket/strategy.hpp"
 #include "types/types.hpp"
 #include "util/util.hpp"
 #include <cstdint>

@@ -3,7 +3,7 @@
 #include "engines/fx/engine/accountant.hpp"
 #include "engines/fx/engine/simulator.hpp"
 #include "engines/fx/feed/feed.hpp"
-#include "fx/strategy/strategy.hpp"
+#include "strategies/fx/strategy.hpp"
 
 #include <cstdint>
 #include <filesystem>

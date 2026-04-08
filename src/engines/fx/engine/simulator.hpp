@@ -1,7 +1,7 @@
 #pragma once
 
 #include "engines/fx/engine/accountant.hpp"
-#include "fx/strategy/strategy.hpp"
+#include "strategies/fx/strategy.hpp"
 #include "engines/fx/types/types.hpp"
 
 #include <cstdint>
