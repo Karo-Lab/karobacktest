@@ -3,6 +3,7 @@ add_library(karo_backtest_core STATIC
     fx/data/loader.cpp
     fx/feed/feed.cpp
     fx/engine/accountant.cpp
+    fx/strategy/strategy.cpp
     feed/feed.cpp
     exec/execution.cpp
     strategy/strategy.cpp

@@ -37,6 +37,14 @@ karo_configure_target(fx_accountant_tests)
 target_link_libraries(fx_accountant_tests PRIVATE karo_backtest_core)
 add_test(NAME fx_accountant_tests COMMAND fx_accountant_tests)
 
+add_executable(fx_strategy_tests
+    fx/fx_strategy_tests.cpp
+)
+
+karo_configure_target(fx_strategy_tests)
+target_link_libraries(fx_strategy_tests PRIVATE karo_backtest_core)
+add_test(NAME fx_strategy_tests COMMAND fx_strategy_tests)
+
 add_executable(feed_tests
     feed/feed_tests.cpp
 )
