@@ -130,7 +130,7 @@ void FxAccountant::mark_to_market(const FxBar &bar) {
 }
 
 void FxAccountant::update_equity() {
-  state_.equity = state_.cash + (state_.position.quantity * mark_price_);
+  state_.equity = state_.cash + (state_.position.quantity * valuation_price());
 }
 
 const FxMarketState &FxAccountant::state() const { return state_; }
