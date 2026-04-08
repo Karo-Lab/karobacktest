@@ -42,6 +42,14 @@ void FxAccountant::validate_fill(const FxFill &fill) const {
   if (fill.symbol.empty()) {
     throw std::runtime_error("FX fill symbol must not be empty");
   }
+
+  if (!state_.symbol.empty() && fill.symbol != state_.symbol) {
+    throw std::runtime_error("FX fill symbol does not match accountant symbol");
+  }
+}
+
+double FxAccountant::valuation_price() const {
+  return has_mark_ ? mark_price_ : state_.position.avg_price;
 }
 
 void FxAccountant::record_fill(const FxFill &fill) {
@@ -107,7 +115,7 @@ void FxAccountant::record_fill(const FxFill &fill) {
     }
   }
 
-  state_.equity = state_.cash + (position.quantity * mark_price_);
+  update_equity();
 }
 
 void FxAccountant::mark_to_market(const FxBar &bar) {
@@ -138,7 +146,8 @@ double FxAccountant::unrealized_pnl() const {
     return 0.0;
   }
 
-  return (mark_price_ - state_.position.avg_price) * state_.position.quantity;
+  return (valuation_price() - state_.position.avg_price) *
+         state_.position.quantity;
 }
 
 double FxAccountant::total_fees() const { return total_fees_; }

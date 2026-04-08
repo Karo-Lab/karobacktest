@@ -30,6 +30,7 @@ public:
 private:
   void update_equity();
   void validate_fill(const FxFill &fill) const;
+  double valuation_price() const;
 
   FxMarketState state_;
   double initial_cash_ = 0.0;

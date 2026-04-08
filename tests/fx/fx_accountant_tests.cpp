@@ -95,6 +95,32 @@ void test_short_unrealized_pnl_uses_latest_close() {
   assert(std::abs(accountant.equity() - 1.0) < 1e-9);
 }
 
+void test_fill_before_first_mark_uses_fill_price_for_equity() {
+  fx::FxAccountant accountant;
+  accountant.reset("EURUSD", "M1");
+
+  accountant.record_fill(make_fill("EURUSD", "buy-1", fx::FxOrderSide::Buy,
+                                   1.25, 4.0, 0.0, 1000U));
+
+  assert(std::abs(accountant.cash() - (-5.0)) < 1e-9);
+  assert(std::abs(accountant.equity() - 0.0) < 1e-9);
+}
+
+void test_symbol_mismatch_fill_is_rejected() {
+  fx::FxAccountant accountant;
+  accountant.reset("EURUSD", "M1");
+
+  bool rejected = false;
+  try {
+    accountant.record_fill(make_fill("GBPUSD", "buy-1", fx::FxOrderSide::Buy,
+                                     1.25, 4.0, 0.0, 1000U));
+  } catch (const std::runtime_error &) {
+    rejected = true;
+  }
+
+  assert(rejected);
+}
+
 void test_equity_and_fees_are_reported_correctly() {
   fx::FxAccountant accountant;
   accountant.reset("EURUSD", "M1");
@@ -126,6 +152,8 @@ int main() {
   test_closing_trade_realizes_pnl();
   test_unrealized_pnl_uses_latest_close();
   test_short_unrealized_pnl_uses_latest_close();
+  test_fill_before_first_mark_uses_fill_price_for_equity();
+  test_symbol_mismatch_fill_is_rejected();
   test_equity_and_fees_are_reported_correctly();
   return 0;
 }
