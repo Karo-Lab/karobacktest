@@ -1,6 +1,6 @@
 # karo_backtest
 
-`karo_backtest` is a C++20 backtesting sandbox for Polymarket-style binary markets. It fetches historical market data, normalizes it into local memory-mapped artifacts, replays those artifacts through a simulator, and runs a strategy against the replayed order flow.
+`karo_backtest` is a C++20 backtesting sandbox for Polymarket-style binary markets and offline Forex `1m` candles. It fetches historical market data, normalizes it into local memory-mapped artifacts, replays those artifacts through a simulator, and runs a strategy against the replayed order flow.
 
 The default executable wires together:
 
@@ -8,6 +8,7 @@ The default executable wires together:
 - a simulation engine with queue-position and fill modeling
 - a pluggable strategy interface
 - a simple built-in `SingleShotStrategy`
+- a separate FX candle engine with conservative next-bar fills
 
 ## What Is In The Repo
 
@@ -17,10 +18,10 @@ Key source areas:
 - `src/feed`: cached feed sessions backed by event and depth artifacts
 - `src/engine`: simulator, matching, accounting, latency, and queue models
 - `src/exec`: top-level executor that resets state and produces `BacktestResult`
+- `src/fx`: FX candle data loading, feed, accounting, strategy, simulator, and runtime execution
 - `src/strategy`: strategy interface plus the built-in single-shot example
 - `tools`: small utilities for inspecting bucket files and type sizes
 - `tests`: coverage for loader/feed/simulator/execution/utilities
-
 
 ## Build
 
@@ -49,6 +50,12 @@ Useful targets include:
 - `size_calculator`
 - `feed_tests`
 - `loader_tests`
+- `fx_feed_tests`
+- `fx_loader_tests`
+- `fx_accountant_tests`
+- `fx_execution_tests`
+- `fx_simulator_tests`
+- `fx_strategy_tests`
 - `simulator_tests`
 - `execution_factory_test`
 - `execution_tests`
@@ -63,6 +70,7 @@ Build the binary, then run:
 
 Runtime configuration is read from environment variables:
 
+- `KARO_BACKTEST_MODE`: runtime mode, `polymarket_hft` by default or `fx_candles`
 - `KARO_BACKTEST_CACHE_ROOT`: cache directory, default `./.karo-backtest-cache`
 - `KARO_BACKTEST_SLUG`: market slug, default `btc-updown-15m`
 - `KARO_BACKTEST_START_SECONDS`: start of replay window, default `1711929600`
@@ -70,26 +78,41 @@ Runtime configuration is read from environment variables:
 - `KARO_BACKTEST_API_KEY`: optional API key for data fetching
 - `KARO_BACKTEST_OUTCOME`: settlement outcome, `UP` or `DOWN`, default `UP`
 
+FX mode uses local files under:
+
+```text
+./.karo-backtest-cache/forex/<symbol>/<timeframe>.csv
+```
+
+Additional FX variables:
+
+- `KARO_BACKTEST_FX_SYMBOL`: FX pair symbol, default `EURUSD`
+- `KARO_BACKTEST_FX_TIMEFRAME`: candle timeframe, default `M1`
+- `KARO_BACKTEST_FX_START_SECONDS`: optional inclusive filter start
+- `KARO_BACKTEST_FX_END_SECONDS`: optional inclusive filter end
+- `KARO_BACKTEST_FX_INITIAL_CASH`: initial equity, default `1000`
+
 Example:
 
 ```bash
-KARO_BACKTEST_SLUG=btc-updown-15m \
-KARO_BACKTEST_START_SECONDS=1711929600 \
-KARO_BACKTEST_END_SECONDS=1712016000 \
-KARO_BACKTEST_OUTCOME=UP \
+KARO_BACKTEST_MODE=fx_candles \
+KARO_BACKTEST_FX_SYMBOL=EURUSD \
+KARO_BACKTEST_FX_TIMEFRAME=M1 \
 ./build/karo_backtest
 ```
 
-The program prints a compact result summary:
+The program prints a compact result summary. Polymarket mode keeps the existing binary-market output, while FX mode prints:
 
 ```text
-slug=...
-outcome=...
-orders_submitted=...
-orders_filled=...
-num_trades=...
+symbol=...
+timeframe=...
+start_ts=...
+end_ts=...
+num_fills=...
+realized_pnl=...
+unrealized_pnl=...
 total_pnl=...
-net_pnl=...
+total_fees=...
 ```
 
 ## Strategy And Execution Model
@@ -135,7 +158,7 @@ After building, run all registered tests with:
 ctest --test-dir build --output-on-failure
 ```
 
-The current CTest suite contains 10 test executables:
+The current CTest suite contains the original Polymarket executables plus the new FX suite:
 
 - `feed_tests`
 - `loader_tests`
@@ -147,6 +170,12 @@ The current CTest suite contains 10 test executables:
 - `simulator_tests`
 - `execution_factory_test`
 - `execution_tests`
+- `fx_feed_tests`
+- `fx_loader_tests`
+- `fx_accountant_tests`
+- `fx_execution_tests`
+- `fx_simulator_tests`
+- `fx_strategy_tests`
 
 You can also run a single executable directly from `build/`.
 

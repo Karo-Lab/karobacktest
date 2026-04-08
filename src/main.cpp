@@ -1,5 +1,7 @@
 #include "exec/execution.hpp"
 #include "feed/feed.hpp"
+#include "fx/exec/execution.hpp"
+#include "fx/strategy/strategy.hpp"
 #include "strategy/strategy.hpp"
 
 #include <cstdlib>
@@ -42,10 +44,21 @@ void print_result(const EngineTypes::BacktestResult &result) {
 
 int main() {
   try {
+    const fx::RuntimeMode mode = fx::read_runtime_mode_from_env();
     const std::filesystem::path cache_root =
         read_env_string("KARO_BACKTEST_CACHE_ROOT")
             .value_or((std::filesystem::current_path() / ".karo-backtest-cache")
                           .string());
+
+    if (mode == fx::RuntimeMode::FxCandles) {
+      const auto fx_config = fx::read_fx_execution_config_from_env();
+      fx::FxBacktestExecutor executor;
+      fx::SingleShotFxStrategy strategy{fx_config.symbol, 1.0};
+      const auto result = executor.execute(fx_config, strategy);
+      fx::print_fx_result(std::cout, result);
+      return 0;
+    }
+
     const std::string slug =
         read_env_string("KARO_BACKTEST_SLUG").value_or("btc-updown-15m");
     const std::uint64_t start_seconds =
