@@ -1,6 +1,6 @@
 #pragma once
 
-#include "fx/data/loader.hpp"
+#include "engines/fx/data/loader.hpp"
 
 #include <cstdint>
 #include <filesystem>
