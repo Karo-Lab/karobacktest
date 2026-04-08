@@ -29,6 +29,14 @@ add_executable(fx_types_header_self_contained_test
 karo_configure_target(fx_types_header_self_contained_test)
 add_test(NAME fx_types_header_self_contained_test COMMAND fx_types_header_self_contained_test)
 
+add_executable(fx_accountant_tests
+    fx/fx_accountant_tests.cpp
+)
+
+karo_configure_target(fx_accountant_tests)
+target_link_libraries(fx_accountant_tests PRIVATE karo_backtest_core)
+add_test(NAME fx_accountant_tests COMMAND fx_accountant_tests)
+
 add_executable(feed_tests
     feed/feed_tests.cpp
 )
