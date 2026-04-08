@@ -14,14 +14,6 @@ karo_configure_target(fx_loader_tests)
 target_link_libraries(fx_loader_tests PRIVATE karo_backtest_core)
 add_test(NAME fx_loader_tests COMMAND fx_loader_tests)
 
-add_executable(fx_feed_tests
-    fx/fx_feed_tests.cpp
-)
-
-karo_configure_target(fx_feed_tests)
-target_link_libraries(fx_feed_tests PRIVATE karo_backtest_core)
-add_test(NAME fx_feed_tests COMMAND fx_feed_tests)
-
 add_executable(feed_tests
     feed/feed_tests.cpp
 )
