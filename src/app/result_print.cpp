@@ -1,5 +1,7 @@
 #include "app/result_print.hpp"
 
+#include "types/types.hpp"
+
 #include <ostream>
 
 namespace app {

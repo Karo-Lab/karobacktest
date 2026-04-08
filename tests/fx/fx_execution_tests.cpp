@@ -1,3 +1,4 @@
+#include "app/runtime.hpp"
 #include "engines/fx/exec/execution.hpp"
 
 #include <cassert>
@@ -70,12 +71,12 @@ void copy_fixture_to_cache_root(const std::filesystem::path &cache_root) {
 void test_mode_parsing_defaults_to_polymarket() {
   EnvVarGuard mode_guard("KARO_BACKTEST_MODE", std::nullopt);
 
-  assert(fx::read_runtime_mode_from_env() ==
-         fx::RuntimeMode::PolymarketHft);
-  assert(fx::parse_runtime_mode("fx_candles") ==
-         fx::RuntimeMode::FxCandles);
-  assert(fx::parse_runtime_mode("polymarket_hft") ==
-         fx::RuntimeMode::PolymarketHft);
+  assert(app::read_runtime_mode_from_env() ==
+         app::RuntimeMode::PolymarketHft);
+  assert(app::parse_runtime_mode("fx_candles") ==
+         app::RuntimeMode::FxCandles);
+  assert(app::parse_runtime_mode("polymarket_hft") ==
+         app::RuntimeMode::PolymarketHft);
 }
 
 void test_fx_config_resolves_cache_root_symbol_and_timeframe() {
@@ -108,8 +109,8 @@ void test_fx_config_resolves_cache_root_symbol_and_timeframe() {
 void test_polymarket_mode_still_defaults_when_unset() {
   EnvVarGuard mode_guard("KARO_BACKTEST_MODE", std::nullopt);
 
-  assert(fx::read_runtime_mode_from_env() ==
-         fx::RuntimeMode::PolymarketHft);
+  assert(app::read_runtime_mode_from_env() ==
+         app::RuntimeMode::PolymarketHft);
 }
 
 void test_fx_result_format_omits_binary_outcome_semantics() {

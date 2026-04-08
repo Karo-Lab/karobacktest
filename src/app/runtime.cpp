@@ -34,14 +34,26 @@ std::uint64_t read_env_u64(const char *name, std::uint64_t fallback) {
   return fallback;
 }
 
+RuntimeMode parse_runtime_mode_impl(std::string_view value) {
+  if (value == "fx_candles") {
+    return RuntimeMode::FxCandles;
+  }
+  if (value == "polymarket_hft" || value == "polymarket") {
+    return RuntimeMode::PolymarketHft;
+  }
+
+  throw std::invalid_argument("unsupported KARO_BACKTEST_MODE: " +
+                              std::string(value));
+}
+
 int run_impl() {
-  const fx::RuntimeMode mode = fx::read_runtime_mode_from_env();
+  const RuntimeMode mode = read_runtime_mode_from_env();
   const std::filesystem::path cache_root =
       read_env_string("KARO_BACKTEST_CACHE_ROOT")
           .value_or((std::filesystem::current_path() / ".karo-backtest-cache")
                         .string());
 
-  if (mode == fx::RuntimeMode::FxCandles) {
+  if (mode == RuntimeMode::FxCandles) {
     const auto fx_config = fx::read_fx_execution_config_from_env();
     fx::FxBacktestExecutor executor;
     fx::SingleShotFxStrategy strategy{fx_config.symbol, 1.0};
@@ -89,6 +101,30 @@ int run_impl() {
 }
 
 } // namespace
+
+RuntimeMode parse_runtime_mode(std::string_view value) {
+  return parse_runtime_mode_impl(value);
+}
+
+RuntimeMode read_runtime_mode_from_env() {
+  const auto value = read_env_string("KARO_BACKTEST_MODE");
+  if (!value) {
+    return RuntimeMode::PolymarketHft;
+  }
+
+  return parse_runtime_mode_impl(*value);
+}
+
+std::string_view runtime_mode_name(RuntimeMode mode) {
+  switch (mode) {
+  case RuntimeMode::PolymarketHft:
+    return "polymarket_hft";
+  case RuntimeMode::FxCandles:
+    return "fx_candles";
+  }
+
+  return "polymarket_hft";
+}
 
 int run_from_env() {
   try {

@@ -39,38 +39,6 @@ std::optional<double> read_env_double(const char *name) {
 
 } // namespace
 
-RuntimeMode parse_runtime_mode(std::string_view value) {
-  if (value == "fx_candles") {
-    return RuntimeMode::FxCandles;
-  }
-  if (value == "polymarket_hft" || value == "polymarket") {
-    return RuntimeMode::PolymarketHft;
-  }
-
-  throw std::invalid_argument("unsupported KARO_BACKTEST_MODE: " +
-                              std::string(value));
-}
-
-RuntimeMode read_runtime_mode_from_env() {
-  const auto value = read_env_string("KARO_BACKTEST_MODE");
-  if (!value) {
-    return RuntimeMode::PolymarketHft;
-  }
-
-  return parse_runtime_mode(*value);
-}
-
-std::string_view runtime_mode_name(RuntimeMode mode) {
-  switch (mode) {
-  case RuntimeMode::PolymarketHft:
-    return "polymarket_hft";
-  case RuntimeMode::FxCandles:
-    return "fx_candles";
-  }
-
-  return "polymarket_hft";
-}
-
 FxExecutionConfig read_fx_execution_config_from_env() {
   FxExecutionConfig config;
   config.cache_root =

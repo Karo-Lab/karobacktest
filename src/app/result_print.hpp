@@ -1,8 +1,10 @@
 #pragma once
 
-#include "types/types.hpp"
-
 #include <iosfwd>
+
+namespace EngineTypes {
+struct BacktestResult;
+}
 
 namespace app {
 

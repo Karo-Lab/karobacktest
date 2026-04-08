@@ -10,15 +10,8 @@
 #include <iosfwd>
 #include <optional>
 #include <string>
-#include <string_view>
 
 namespace fx {
-
-enum class RuntimeMode { PolymarketHft, FxCandles };
-
-RuntimeMode parse_runtime_mode(std::string_view value);
-RuntimeMode read_runtime_mode_from_env();
-std::string_view runtime_mode_name(RuntimeMode mode);
 
 struct FxExecutionConfig {
   std::filesystem::path cache_root;

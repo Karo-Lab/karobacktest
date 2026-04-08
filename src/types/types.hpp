@@ -1,6 +1,6 @@
 #pragma once
 
-#include "engines/polymarket/engine/accountant.hpp"
+#include "engines/polymarket/constants.hpp"
 #include "util/util.hpp"
 #include <algorithm>
 #include <cstdint>

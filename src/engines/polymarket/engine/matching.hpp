@@ -1,5 +1,6 @@
 #pragma once
 
+#include "engines/polymarket/engine/accountant.hpp"
 #include "engines/polymarket/engine/queue.hpp"
 #include "types/types.hpp"
 #include <cstdint>

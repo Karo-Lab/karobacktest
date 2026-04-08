@@ -1,5 +1,7 @@
 #pragma once
 
+#include "engines/polymarket/constants.hpp"
+
 #include <cstdint>
 #include <deque>
 #include <new>
@@ -13,17 +15,6 @@ struct Fill;
 struct AccountingHistory;
 struct AccountantStats;
 } // namespace EngineTypes
-
-constexpr float INITIAL_CAPITAL = 10000.0;
-
-constexpr std::int8_t BID = 1;
-constexpr std::int8_t ASK = -1;
-
-constexpr std::int8_t UP_TOKEN = 0;
-constexpr std::int8_t DOWN_TOKEN = 1;
-
-constexpr std::int8_t FILL_TAKER = 0;
-constexpr std::int8_t FILL_MAKER = 1;
 
 class Positions {
 private:
